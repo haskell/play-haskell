@@ -70,19 +70,29 @@ test-suite play-test
   type: exitcode-stdio-1.0
   main-is:
     Main.hs
-  other-modules:
-    Text.JSON.Shim
   hs-source-dirs:
     test
   build-depends:
     base,
-    clock >= 0.8,
-    json >= 0.10,
-    HTTP >= 4000.4.0
+    aeson >= 2.0.3,
+    bytestring,
+    directory >= 1.3.6.0,
+    filepath >= 1.4.2.1,
+    http-client >= 0.7.11,
+    http-types >= 0.12.3,
+    network >= 3.1,
+    play-haskell-types,
+    process >= 1.6.13.2,
+    snap-server-utils,
+    text,
+    unix >= 2.7.2
+  build-tool-depends:
+    play-haskell-server:play-haskell-server,
+    play-haskell-worker:play-haskell-worker
   default-language:
     Haskell2010
   ghc-options:
-    -Wall -threaded -with-rtsopts=-N
+    -Wall
 
 source-repository head
   type: git

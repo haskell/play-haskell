@@ -161,6 +161,7 @@ instance J.ToJSON Version where
 instance J.FromJSON RunError where
   parseJSON (J.String s) = case T.unpack s of
     "timeout" -> return RETimeOut
+    "backend" -> return REBackend
     _ -> fail "Invalid RunError string"
   parseJSON val = J.prependFailure "parsing RunError failed, " (J.typeMismatch "String" val)
 

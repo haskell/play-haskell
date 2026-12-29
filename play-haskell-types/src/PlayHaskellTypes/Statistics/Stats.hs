@@ -128,7 +128,7 @@ histAdd value h
   | value < hLo h = h { hBelowStats = statsSingleton value <> hBelowStats h }
   | value > hHi h = h { hAboveStats = statsSingleton value <> hAboveStats h }
   | otherwise =
-      let idx = min (hNbins h) . max 0 $  -- it's already in range, so any out-of-range values here are float inaccuracies
+      let idx = min (hNbins h - 1) . max 0 $  -- it's already in range, so any out-of-range values here are float inaccuracies
                   floor ((value - hLo h) / (hHi h - hLo h) * fromIntegral (hNbins h))
           hist' = IMap.insertWith (+) idx 1 (hHistogram h)
       in h { hHistogram = hist' }
